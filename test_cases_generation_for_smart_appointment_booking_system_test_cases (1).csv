@@ -1,0 +1,331 @@
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-UR-001,Valid User Registration,Verify that a user can successfully register with valid details,User Registration,Registration page is accessible,"Navigate to Registration page
+Enter valid username, password, email, and other mandatory fields
+Submit the registration form
+Verify successful registration confirmation message","Username: validuser
+Password: ValidPass123!
+Email: user@example.com",User account is created in the system,High,Positive
+TC-UR-002,Register with optional fields filled,Verify registration works correctly when optional fields are provided,User Registration,Registration page is accessible,"Open Registration page
+Fill mandatory fields with valid data
+Fill optional fields (phone number, address)
+Submit the form
+Verify registration confirmation","Phone: +1234567890
+Address: 123 Main St",User account is created including optional data,Medium,Positive
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-UR-003,Attempt Registration with Missing Mandatory Fields,Verify the system shows errors when mandatory fields are missing,User Registration,Registration page is accessible,"Open Registration page
+Leave username empty and fill other mandatory fields
+Submit the form
+Verify validation error message for missing username","Username: (empty)
+Password: ValidPass123!
+Email: user@example.com",No user account created; validation error shown,High,Negative
+TC-UR-004,Register with Invalid Email Format,Verify the system rejects registration with invalid email,User Registration,Registration page is accessible,"Navigate to Registration page
+Enter valid username and password
+Enter invalid email (e.g. user@com)
+Submit the form
+Verify validation error for invalid email format",Email: user@com,No user account created; validation error shown,High,Negative
+TC-UR-005,Register with Weak Password,Verify registration rejection when the password does not meet security rules,User Registration,Registration page is accessible,"Open Registration page
+Enter valid username and email
+Enter weak password (e.g. ""12345"")
+Submit the form
+Verify password strength validation error",Password: 12345,No user account created; validation error shown,High,Negative
+TC-UR-006,Register with Existing Username,Verify that registration with an already registered username is denied,User Registration,"Username ""existinguser"" is already registered","Open Registration page
+Enter username ""existinguser""
+Fill other fields with valid data
+Submit the form
+Verify error message indicating username already exists",Username: existinguser,No duplicate user created; error shown,High,Negative
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-UR-007,SQL Injection in Registration Fields,Verify input fields are protected against SQL Injection attacks,User Registration,Registration page is accessible,"Open Registration page
+Enter SQL injection code (e.g. ' OR 1=1--) into username field
+Fill other fields with valid data
+Submit the form
+Verify that the system does not accept the input and shows validation error or safely rejects input",Username: ' OR 1=1--,No SQL injection executed; system protected,Urgent,Security
+TC-UR-008,Password Storage Verification,Verify passwords are stored securely (e.g. hashed) and not in plain text,User Registration,User account is registered,"Register a new user
+Access database or password storage (via test environment or logs)
+Verify password field is hashed/encrypted and not stored as plain text",-,Password securely stored,Urgent,Security
+TC-UR-009,Cross-Site Scripting (XSS) in Registration Fields,Ensure inputs are sanitized to prevent XSS attacks via registration form,User Registration,Registration page is accessible,"Navigate to Registration page
+Enter script tags or JavaScript code in input fields
+Submit the form
+Verify system sanitizes input and does not execute scripts",Username: alert('XSS'),No scripts executed; input sanitized,Urgent,Security
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-UR-010,Check Registration Form Field Labels and Placeholders,Verify all form fields have clear labels and placeholders for easy user understanding,User Registration,Registration page is loaded,"Open Registration page
+Check presence of all mandatory and optional field labels
+Verify placeholders guide user input",-,Form fields are properly labeled and placeholders visible,Medium,UI/UX
+TC-UR-011,Validate Error Message Display,Verify that validation errors are clearly displayed near corresponding fields,User Registration,Trigger validation errors by submitting empty or incorrect data,"Open Registration page
+Submit empty form
+Check error messages for each missing mandatory field",-,Error messages visible and easy to understand,High,UI/UX
+TC-UR-012,Responsive Design Check,Verify registration page layout and elements are responsive on various devices and screen sizes,User Registration,Access registration page from different device types,"Open Registration page on desktop, tablet, and mobile devices
+Verify layout adapts without overlapping or missing elements",-,Page is usable and visually consistent across devices,Medium,UI/UX
+TC-UR-013,Check Password Strength Meter Presence,Verify password strength meter is present and provides feedback during password input,User Registration,Access the password input field,"Focus on password field
+Type passwords of varying strength
+Observe feedback from password strength meter",-,Password strength meter visible and responsive,Medium,UI/UX
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-UA-001,Valid User Login,Verify that a registered user can successfully login with valid credentials,User Authentication,User is registered with valid credentials,"Navigate to Login page
+Enter valid username and password
+Submit the login form
+Verify user is redirected to dashboard or home page","Username: validuser
+Password: ValidPass123!",User session started,High,Positive
+TC-UA-002,Login With Remember Me Option,Verify that user can login with 'Remember Me' option enabled and session persists,User Authentication,User is registered,"Navigate to Login page
+Enter valid username and password
+Select 'Remember Me' checkbox
+Submit login form
+Close and reopen browser
+Verify user remains logged in","Username: validuser
+Password: ValidPass123!",User session persists across browser restarts,Medium,Positive
+TC-UA-003,Login After Password Reset,Verify user can login successfully after resetting password,User Authentication,User has reset password successfully,"Navigate to Login page
+Enter username and new password
+Submit login form
+Verify login is successful","Username: validuser
+New Password: NewValidPass123!",User session started with new password,High,Positive
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-UA-004,Login with Invalid Password,Verify system rejects login attempt with incorrect password,User Authentication,User is registered,"Navigate to Login page
+Enter valid username and incorrect password
+Submit the login form
+Verify error message indicating incorrect password","Username: validuser
+Password: WrongPass123!",No user session created; error shown,High,Negative
+TC-UA-005,Login with Nonexistent Username,Verify system rejects login attempt with username not in the system,User Authentication,-,"Navigate to Login page
+Enter nonexistent username and any password
+Submit the login form
+Verify error message indicating username does not exist","Username: fakeuser
+Password: AnyPass123!",No user session created; error shown,High,Negative
+TC-UA-006,Login Attempt with Empty Fields,Verify validation error when login form is submitted with empty username or password,User Authentication,Login page is accessible,"Navigate to Login page
+Leave username and/or password fields empty
+Submit login form
+Verify error messages for required fields","Username: (empty)
+Password: (empty)",No user session created; validation errors shown,High,Negative
+TC-UA-007,Account Lockout after Multiple Failed Attempts,Verify account is locked after a set number of failed login attempts,User Authentication,User account exists,"Navigate to Login page
+Attempt login with valid username and wrong password repeatedly (e.g., 5 times)
+Verify account lockout message appears
+Attempt login with correct password and verify access is denied","Username: validuser
+Password: WrongPass123!",Account temporarily locked; no login allowed,Urgent,Negative
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-UA-008,SQL Injection in Login Fields,Verify that login input fields are protected against SQL Injection attacks,User Authentication,Login page is accessible,"Navigate to Login page
+Enter SQL injection code (e.g. ' OR 1=1--) into username or password field
+Submit the login form
+Verify system rejects input and shows validation error or safely rejects attempt",Username: ' OR 1=1--,No SQL injection executed; system protected,Urgent,Security
+TC-UA-009,Cross-Site Scripting (XSS) in Login Fields,Ensure inputs are sanitized to prevent XSS attacks on login form,User Authentication,Login page is accessible,"Navigate to Login page
+Enter script tags or JavaScript code in username or password fields
+Submit the form
+Verify system sanitizes input and does not execute scripts",Username: <script>alert('XSS')</script>,No scripts executed; input sanitized,Urgent,Security
+TC-UA-010,Password Encryption Verification,"Verify passwords are transmitted and stored securely (e.g., encrypted in transit and hashed in storage)",User Authentication,User account exists,"Login with valid credentials via secure HTTPS connection
+Verify network traffic is encrypted
+Check password storage in database is hashed/not plaintext",-,Passwords encrypted during transmission and securely stored,Urgent,Security
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-UA-011,Check Login Form Field Labels and Placeholders,Verify clear labels and placeholders are present on username and password fields,User Authentication,Login page loaded,"Navigate to Login page
+Check presence of username and password labels
+Verify placeholders guide user input",-,Labels and placeholders clearly visible,Medium,UI/UX
+TC-UA-012,Validate Error Message Display,Verify validation errors are clearly displayed when login fails,User Authentication,Trigger login failure with invalid credentials,"Attempt login with invalid username or password
+Check error message visibility and clarity","Username: invaliduser
+Password: wrongpass",Error messages are visible and easy to understand,High,UI/UX
+TC-UA-013,Responsive Design Check,Verify login page layout and elements adapt across devices and screen sizes,User Authentication,Access login page from multiple device types,"Open login page on desktop, tablet, and mobile devices
+Verify no overlapping or missing elements on different screens",-,Page is visually consistent and usable across devices,Medium,UI/UX
+TC-UA-014,Check Password Visibility Toggle,Verify presence and functionality of password visibility toggle icon/button,User Authentication,Access password input field on login page,"Open login page
+Locate password field and visibility toggle control
+Click toggle to switch password masking on and off
+Verify password characters are shown/hidden properly",-,Password visibility toggle works as expected,Medium,UI/UX
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-CI-001,Successful Calendar Integration Setup,Verify that users can successfully integrate their external calendars (e.g. Google Calendar),Calendar Integration,User is logged in and on Calendar Integration settings page,"Navigate to Calendar Integration settings
+Select calendar service (e.g. Google Calendar)
+Authenticate and authorize access to calendar
+Verify successful connection message","Calendar Service: Google Calendar
+Valid user credentials for calendar service",External calendar is linked to user account,High,Positive
+TC-CI-002,Calendar Sync Updates Appointments,Verify that changes in the external calendar are reflected in the system,Calendar Integration,Calendar integration is active and linked,"Make changes to external calendar (add, modify, or delete event)
+Trigger sync in the Appointment Booking System
+Verify that changes are updated in the system’s calendar view",Event details: Meeting with Dr. Smith at 10 AM,System calendar reflects external calendar changes,High,Positive
+TC-CI-003,Manual Calendar Sync,Verify that users can manually trigger calendar synchronization,Calendar Integration,User is logged in with calendar linked,"Open Calendar Integration section
+Click on 'Sync Now' button
+Verify synchronization is successful and confirmation message displayed",-,Calendar data is synchronized immediately,Medium,Positive
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-CI-004,Failed Calendar Integration due to Invalid Credentials,Ensure the system handles authorization failure when invalid credentials are provided for external calendar,Calendar Integration,User is on Calendar Integration settings page,"Attempt to link calendar with invalid credentials
+Try to authorize calendar access
+Verify error message for failed authentication",Invalid calendar service credentials,No calendar linked; error displayed,High,Negative
+TC-CI-005,Sync Failure Handling,"Verify how the system handles sync failure from external calendar (e.g., network failure)",Calendar Integration,Calendar integration enabled,"Disconnect network or disable calendar service temporarily
+Trigger sync manually or wait for automatic sync
+Verify error notification or failure message shown",-,Sync failure is gracefully handled with appropriate user message,High,Negative
+TC-CI-006,Attempt to Link Unsupported Calendar Service,Verify system response when user tries to link a calendar service not supported by the system,Calendar Integration,User is on Calendar Integration settings,"Attempt to link to unsupported calendar service (e.g. Yahoo Calendar if not supported)
+Verify system shows error or unsupported message",Calendar Service: Unsupported Service,No calendar linked; error message shown,Medium,Negative
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-CI-007,Data Privacy During Calendar Integration,Ensure user calendar data is handled securely during integration and syncing,Calendar Integration,User has linked external calendar,"Perform calendar sync
+Verify data transmission is encrypted (e.g. HTTPS)
+Verify only authorized data is accessed and stored",-,Calendar data protected; no unauthorized access,Urgent,Security
+TC-CI-008,Authorization Token Expiry Handling,Verify system correctly handles expired or revoked auth tokens for calendar integration,Calendar Integration,Calendar is linked with tokens that expire,"Simulate expired authorization token
+Trigger calendar sync
+Verify system prompts for re-authorization",-,User prompted to re-authenticate when token expires,High,Security
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-CI-009,Check Calendar Integration UI Elements,"Verify all UI elements (buttons, inputs, messages) are present and correctly labeled on calendar integration page",Calendar Integration,Navigate to calendar integration page,"Open calendar integration settings
+Verify presence of calendar selection dropdown
+Verify 'Connect', 'Sync Now', and 'Disconnect' buttons
+Check information and error message areas",-,All UI elements are present and labeled clearly,Medium,UI/UX
+TC-CI-010,Responsive Design of Calendar Integration Page,Verify calendar integration page layout and controls adapt correctly on different screen sizes,Calendar Integration,Access calendar integration page via different devices,"Open page on desktop, tablet, and mobile
+Verify layout and controls adjust without overlap or truncation",-,Page is usable and visually consistent across devices,Medium,UI/UX
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-TSS-001,Select Valid Time Slot,Verify that user can select a valid available time slot for appointment,Time Slot Selection,User is logged in and appointment calendar is loaded,"Navigate to appointment scheduling page
+View available time slots
+Select an available time slot
+Confirm time slot selection",Time Slot: 10:00 AM - 10:30 AM,Time slot is reserved for the user,High,Positive
+TC-TSS-002,Modify Selected Time Slot,Verify user can modify the previously selected time slot to a different available slot,Time Slot Selection,User has an active selected time slot,"Access appointment scheduling page
+Select a different available time slot
+Confirm modification
+Verify confirmation of new time slot","Original Time Slot: 10:00 AM - 10:30 AM
+New Time Slot: 11:00 AM - 11:30 AM",Time slot updated successfully,Medium,Positive
+TC-TSS-003,View Time Slots for Different Dates,Verify that users can view available time slots for different dates,Time Slot Selection,User is logged in,"Navigate to appointment scheduling page
+Select a date from the calendar
+Verify available time slots are displayed for the selected date",Date: 2025-10-15,Correct time slots displayed for selected date,Medium,Positive
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-TSS-004,Select Unavailable Time Slot,Verify the system prevents selecting a time slot that is already booked or unavailable,Time Slot Selection,User is logged in and viewing appointment slots,"Navigate to appointment scheduling page
+Attempt to select a time slot that is already booked
+Verify error or unavailability message is shown",Time Slot: 9:00 AM - 9:30 AM (already booked),No time slot reserved; error message shown,High,Negative
+TC-TSS-005,Select Time Slot Outside Working Hours,Verify system rejects selection of time slots outside defined working hours,Time Slot Selection,User is logged in,"Navigate to appointment scheduling page
+Attempt to select time slot before 8:00 AM or after 6:00 PM
+Verify validation error or rejection message displayed",Time Slot: 7:30 AM - 8:00 AM,No reservation made; validation error displayed,Medium,Negative
+TC-TSS-006,Attempt Selection Without Login,Verify user cannot select or book a time slot without being logged in,Time Slot Selection,User is logged out,"Open appointment scheduling page
+Attempt to select and book a time slot
+Verify user is redirected to login page or shown access denied",Time Slot: 10:00 AM - 10:30 AM,No time slot reserved; user prompted to login,High,Negative
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-TSS-007,Prevent Time Slot Overbooking via Concurrent Requests,Verify system handles concurrent booking requests to prevent overbooking of same time slot,Time Slot Selection,Multiple users trying to book same time slot simultaneously,"User1 and User2 select the same time slot concurrently
+Both submit booking requests at nearly the same time
+Verify system accepts only one booking and rejects the other with appropriate message",Time Slot: 2:00 PM - 2:30 PM,Only one booking accepted; race condition prevented,Urgent,Security
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-TSS-008,Verify Time Slot Selection UI Elements,Check presence and correct labeling of time slot selection dropdown or buttons,Time Slot Selection,Navigate to appointment scheduling page,"Open the appointment scheduling interface
+Verify all time slots are clearly listed and selectable",-,Time slot UI elements are user-friendly and accessible,Medium,UI/UX
+TC-TSS-009,Responsive Layout for Time Slot Selection,Ensure the time slot selection interface is responsive on different devices and screen sizes,Time Slot Selection,"Access scheduling page from desktop, tablet, and mobile","Open scheduling page on various devices
+Verify layout and element placement adapt correctly",-,Interface is visually consistent and usable across devices,Medium,UI/UX
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-AC-001,Confirm Appointment Successfully,Verify that user can confirm an appointment after selecting a time slot,Appointment Confirmation,User has selected a valid time slot,"Navigate to appointment confirmation page
+Review appointment details
+Click 'Confirm' button
+Verify confirmation message is displayed","Appointment Date: 2025-10-20
+Time Slot: 10:00 AM - 10:30 AM",Appointment status is set to confirmed,High,Positive
+TC-AC-002,Receive Confirmation Email After Appointment,Verify that user receives a confirmation email after appointment is confirmed,Appointment Confirmation,Appointment is confirmed,"Confirm appointment
+Check registered email inbox
+Verify presence of confirmation email with correct appointment details","Email: user@example.com
+Appointment ID: 12345",User receives correct confirmation email,High,Positive
+TC-AC-003,Confirm Appointment with Additional Notes,Verify that user can add optional notes when confirming an appointment,Appointment Confirmation,User has selected time slot and is on confirmation page,"Enter notes in additional notes field
+Click 'Confirm' button
+Verify confirmation success message",Notes: Please call 10 minutes prior,Appointment confirmed with notes saved,Medium,Positive
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-AC-004,Attempt Confirmation Without Selecting Time Slot,Verify system prevents appointment confirmation if no time slot is selected,Appointment Confirmation,User is logged in but has not selected any time slot,"Navigate to appointment confirmation page without selecting a time slot
+Click 'Confirm' button
+Verify validation error or warning message is shown",-,No appointment confirmed; validation error shown,High,Negative
+TC-AC-005,Confirm Appointment for Past Date,Verify system rejects confirmation for appointments with past date/time,Appointment Confirmation,User has selected a past date/time slot,"Navigate to confirmation page with past date/time
+Attempt to confirm appointment
+Verify rejection message or prevented confirmation","Appointment Date: 2023-01-01
+Time Slot: 10:00 AM - 10:30 AM",No appointment confirmed; error message displayed,High,Negative
+TC-AC-006,Confirm Appointment with Network Failure,Verify how the system behaves when network error occurs during confirmation,Appointment Confirmation,User is confirming appointment with active internet connection,"Start appointment confirmation process
+Disable network connection before submitting confirmation
+Submit confirmation
+Verify error message indicating network failure",-,Appointment not confirmed; user informed of network issue,High,Negative
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-AC-007,Prevent CSRF During Appointment Confirmation,Verify system has protection against Cross-Site Request Forgery attacks on confirmation,Appointment Confirmation,User is authenticated and on confirmation page,"Attempt to submit appointment confirmation request from a different domain or malicious site
+Verify request is rejected or token validation fails",-,CSRF prevented; no unauthorized confirmation allowed,Urgent,Security
+TC-AC-008,Validate Data Integrity on Confirmation,Ensure appointment details submitted cannot be tampered with during confirmation,Appointment Confirmation,User submits appointment confirmation,"Intercept or modify appointment confirmation data (e.g. date/time)
+Submit tampered data
+Verify system detects inconsistency and rejects confirmation",-,Data tampering detected; confirmation rejected,Urgent,Security
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-AC-009,Verify Confirmation Page UI Elements,"Check all UI elements like appointment details, confirm button, and notes field are present and labeled",Appointment Confirmation,Navigate to confirmation page,"Open appointment confirmation page
+Verify visibility of date, time slot, notes input, and confirm button",-,All UI elements correctly displayed and labeled,Medium,UI/UX
+TC-AC-010,Responsive Design of Confirmation Page,"Verify confirmation page layout adapts correctly on desktop, tablet, and mobile devices",Appointment Confirmation,Access confirmation page on multiple devices,"Open confirmation page on desktop, tablet, mobile
+Verify layout adjusts without overlaps or missing elements",-,Page is responsive and visually consistent,Medium,UI/UX
+TC-AC-011,Confirmation Success Message Display,Verify success message is clear and visible after appointment confirmation,Appointment Confirmation,User has just confirmed appointment,"Confirm appointment
+Observe confirmation success message",-,Success message displayed prominently,High,UI/UX
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-EN-001,Send Confirmation Email Upon Appointment,Verify that a confirmation email is sent to the user when an appointment is confirmed,Email Notifications,Appointment is confirmed,"Confirm an appointment
+Check the registered email inbox
+Verify receipt of confirmation email with correct appointment details","Email: user@example.com
+Appointment ID: 12345",Confirmation email is received with correct details,High,Positive
+TC-EN-002,Send Reminder Email Before Appointment,Verify that reminder emails are sent to the user a specified time before the appointment,Email Notifications,Appointment is scheduled and reminder period elapsed,"Schedule an appointment
+Wait for reminder time window before appointment
+Check the registered email inbox
+Verify receipt of reminder email with correct appointment date and time","Email: user@example.com
+Appointment Date: 2025-10-20",Reminder email received timely with accurate details,Medium,Positive
+TC-EN-003,Send Cancellation Email,Verify that a cancellation email is sent if an appointment is canceled,Email Notifications,Appointment is canceled by user or system,"Cancel an existing appointment
+Check registered email inbox
+Verify cancellation email with appointment details and cancellation confirmation","Email: user@example.com
+Appointment ID: 12345",Cancellation email is received with correct confirmation,Medium,Positive
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-EN-004,Fail to Send Email Due to Invalid Email Address,Verify system does not send notification emails if user email address is invalid,Email Notifications,User has invalid or malformed email address,"Confirm or trigger email notification
+Check email server logs or delivery reports
+Verify failure or bounce notification is logged",Email: invalidemail@,No email sent; error or bounce notification logged,High,Negative
+TC-EN-005,Fail to Send Email Due to Email Server Down,Verify system handles failure gracefully when email server is down or unavailable,Email Notifications,Email server is unreachable or offline,"Trigger email notification
+Verify error message or retry mechanism is activated
+Check logs for failure details",-,Notification failure handled with retry or error logged,High,Negative
+TC-EN-006,Prevent Sending Duplicate Emails,Verify system does not send duplicate notification emails for the same event,Email Notifications,Appointment events triggered multiple times,"Trigger appointment confirmation multiple times
+Monitor email inbox
+Verify only one confirmation email received",Email: user@example.com,No duplicate emails sent,Medium,Negative
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-EN-007,Ensure Email Content Privacy,Verify that email notifications securely handle user data and do not expose sensitive data,Email Notifications,Email notification is generated,"Review content of sent notification email
+Verify no sensitive information (e.g., passwords, tokens) is included",-,Email contents contain only necessary appointment information,Urgent,Security
+TC-EN-008,Verify Email Transmission Encryption,"Verify that emails are sent over secure channels (e.g., TLS encryption)",Email Notifications,Email server configured,"Send email notification
+Capture and analyze email transmission
+Verify encryption protocols used",-,Emails are transmitted securely,Urgent,Security
+TC-EN-009,Prevent Email Injection Attacks,Verify user inputs in emails are sanitized to prevent email header injection,Email Notifications,Email notification sent containing user input fields,"Include special email header injection characters in user input
+Trigger email notification generation
+Verify system sanitizes inputs and headers are safe",User Input: <script> or CRLF injections,Email system stable; no injection possible,Urgent,Security
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-EN-010,Verify Email Notification Template,Check that email notifications follow the approved template and branding,Email Notifications,Email notification triggered,"Receive notification email
+Verify logo, colors, fonts, and signature match branding
+Verify content layout as per template",-,Email template consistent and professional,Medium,UI/UX
+TC-EN-011,Check Clarity and Readability of Emails,"Verify notification emails are clear, concise, and easy to read",Email Notifications,User receives email notifications,"Open notification email
+Review text for clarity, grammar, and formatting",-,Email content is user-friendly and understandable,High,UI/UX
+TC-EN-012,Responsive Email Design,Verify email notifications render properly on various devices and email clients,Email Notifications,User opens email on multiple clients and devices,"Open notification email on desktop, mobile, and tablet clients
+Verify formatting, images, and links render correctly",-,Email displays correctly across devices,Medium,UI/UX
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-SA-001,Send Confirmation SMS Upon Appointment,Verify that a confirmation SMS is sent to the user when an appointment is confirmed,SMS Alerts,Appointment is confirmed,"Confirm an appointment
+Check the registered mobile device SMS inbox
+Verify receipt of confirmation SMS with correct appointment details","Mobile Number: +1234567890
+Appointment ID: 12345",Confirmation SMS is received with correct details,High,Positive
+TC-SA-002,Send Reminder SMS Before Appointment,Verify that reminder SMS messages are sent to the user a specified time before the appointment,SMS Alerts,Appointment is scheduled and reminder period elapsed,"Schedule an appointment
+Wait for reminder time window before appointment
+Check the registered mobile device SMS inbox
+Verify receipt of reminder SMS with correct appointment date and time","Mobile Number: +1234567890
+Appointment Date: 2025-10-20",Reminder SMS received timely with accurate details,Medium,Positive
+TC-SA-003,Send Cancellation SMS,Verify that a cancellation SMS is sent if an appointment is canceled,SMS Alerts,Appointment is canceled by user or system,"Cancel an existing appointment
+Check registered mobile device SMS inbox
+Verify cancellation SMS with appointment details and cancellation confirmation","Mobile Number: +1234567890
+Appointment ID: 12345",Cancellation SMS is received with correct confirmation,Medium,Positive
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-SA-004,Fail to Send SMS Due to Invalid Mobile Number,Verify system does not send SMS notifications if the user mobile number is invalid or malformed,SMS Alerts,User has invalid or malformed mobile number,"Confirm or trigger SMS notification
+Check SMS gateway logs or delivery reports
+Verify failure or bounce notification is logged",Mobile Number: 12345,No SMS sent; error or bounce notification logged,High,Negative
+TC-SA-005,Fail to Send SMS Due to SMS Gateway Down,Verify system handles failure gracefully when SMS gateway is down or unavailable,SMS Alerts,SMS gateway service is unreachable or offline,"Trigger SMS notification
+Verify error message or retry mechanism is activated
+Check logs for failure details",-,Notification failure handled with retry or error logged,High,Negative
+TC-SA-006,Prevent Sending Duplicate SMS,Verify system does not send duplicate notification SMS for the same event,SMS Alerts,Appointment events triggered multiple times,"Trigger appointment confirmation multiple times
+Monitor SMS inbox
+Verify only one confirmation SMS received",Mobile Number: +1234567890,No duplicate SMS sent,Medium,Negative
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-SA-007,Ensure SMS Content Privacy,Verify that SMS notifications securely handle user data and do not expose sensitive information,SMS Alerts,SMS notification is generated,"Review content of sent SMS message
+Verify no sensitive information (e.g., passwords, auth tokens) included",-,SMS contents contain only necessary appointment information,Urgent,Security
+TC-SA-008,Verify SMS Transmission Security,Verify that SMS messages are sent using secure and reliable transmission mechanisms,SMS Alerts,SMS gateway is configured,"Send SMS notification
+Verify transmission logs and encryption (where applicable)",-,SMS messages are transmitted securely,Urgent,Security
+,,,,,,,,,
+Test Case ID,Test Case Title,Description,Feature,Precondition,Test Steps,Test Data,Postcondition,Priority,Type
+TC-SA-009,Verify SMS Notification Content Format,"Check that SMS messages follow the approved format and contain clear, concise information",SMS Alerts,SMS notifications are triggered,"Receive SMS notification
+Verify message format, abbreviations, and clarity",-,SMS content is user-friendly and easy to understand,Medium,UI/UX
+TC-SA-010,Check SMS Notification Timing,Verify SMS notifications are sent at appropriate times according to appointment schedules,SMS Alerts,Appointment notifications triggered,"Schedule an appointment
+Monitor SMS delivery times for confirmation and reminders",-,SMS messages delivered timely and not delayed,High,UI/UX

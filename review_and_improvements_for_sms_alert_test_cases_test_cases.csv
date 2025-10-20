@@ -1,0 +1,47 @@
+"Test Case ID","Test Case Title","Description","Feature","Precondition","Test Steps","Test Data","Postcondition","Priority","Type"
+"TC-SA-001","Send Confirmation SMS on Appointment Confirmation","Verify a confirmation SMS is sent to the user upon appointment confirmation with correct details","SMS Alerts","Appointment is confirmed","Confirm an appointment in the system
+Check the registered mobile device SMS inbox
+Verify receipt of SMS containing confirmation message with accurate appointment ID, date, and time","Mobile Number: +1234567890
+Appointment ID: 12345","Confirmation SMS is received with correct appointment details","High","Positive"
+"TC-SA-002","Send Reminder SMS Before Appointment","Verify reminder SMS is sent to the user a specified time before the appointment","SMS Alerts","Appointment is scheduled and reminder period elapsed","Schedule an appointment with future date
+Wait until the reminder time window before the appointment
+Check the registered mobile device SMS inbox
+Verify receipt of reminder SMS with correct appointment date and time","Mobile Number: +1234567890
+Appointment Date: 2025-10-20","Reminder SMS is received timely with accurate details","Medium","Positive"
+"TC-SA-003","Send Cancellation SMS on Appointment Cancellation","Verify cancellation SMS is sent to the user when an appointment is canceled with confirmation details","SMS Alerts","Appointment is canceled by user or system","Cancel an existing appointment
+Check the registered mobile device SMS inbox
+Verify cancellation SMS including appointment ID and cancellation confirmation","Mobile Number: +1234567890
+Appointment ID: 12345","Cancellation SMS is received with correct confirmation details","Medium","Positive"
+
+"Test Case ID","Test Case Title","Description","Feature","Precondition","Test Steps","Test Data","Postcondition","Priority","Type"
+"TC-SA-004","No SMS Sent if Appointment Not Confirmed","Verify that no confirmation SMS is sent if appointment is scheduled but not confirmed","SMS Alerts","Appointment is scheduled but not confirmed","Schedule an appointment
+Do not confirm the appointment
+Check the registered mobile device SMS inbox over expected confirmation window
+Verify no confirmation SMS is received","Mobile Number: +1234567890
+Appointment ID: 67890","No confirmation SMS received","Medium","Negative"
+"TC-SA-005","Invalid Mobile Number - SMS Not Sent","Verify the system does not send SMS if the mobile number is invalid","SMS Alerts","Appointment is confirmed","Confirm an appointment with invalid mobile number format
+Check system logs for SMS sending process
+Verify no SMS is sent to invalid number and system records error","Mobile Number: 123ABC!@#
+Appointment ID: 54321","No SMS sent, and error logged","High","Negative"
+"TC-SA-006","No Reminder SMS if Reminder Period Not Elapsed","Verify that reminder SMS is not sent before the specified reminder time window","SMS Alerts","Appointment is scheduled and reminder period not yet elapsed","Schedule an appointment with future date
+Check SMS inbox before reminder period window
+Verify no reminder SMS is received prematurely","Mobile Number: +1234567890
+Appointment Date: 2025-11-01","No premature reminder SMS sent","Medium","Negative"
+
+"Test Case ID","Test Case Title","Description","Feature","Precondition","Test Steps","Test Data","Postcondition","Priority","Type"
+"TC-SA-007","Prevent Unauthorized Modification of SMS Content","Verify that SMS content generation process cannot be modified by unauthorized users","SMS Alerts","System operational with SMS service enabled","Attempt to alter SMS message templates via unauthorized interface or API
+Verify access is denied or unauthorized changes are blocked
+Confirm SMS content remains unchanged for confirmed appointments","-","SMS content unchanged and unauthorized changes denied","High","Security"
+"TC-SA-008","Verify SMS Delivery Integrity and Privacy","Ensure SMS messages do not expose sensitive personal data and are delivered securely","SMS Alerts","Appointment confirmed or canceled","Confirm or cancel an appointment
+Intercept SMS (using authorized capture tools)
+Verify SMS content contains no sensitive personal data beyond appointment details
+Verify secure delivery mechanisms are in place","-","SMS only contains required info; no sensitive data leakage","High","Security"
+
+"Test Case ID","Test Case Title","Description","Feature","Precondition","Test Steps","Test Data","Postcondition","Priority","Type"
+"TC-SA-009","Verify SMS Message Readability and Format","Ensure SMS text is clear, readable, and formatted appropriately on various mobile devices","SMS Alerts","Appointment confirmed, reminder, or canceled","Generate SMS by confirming, reminding, or canceling appointment
+Review SMS on different device types and screen sizes
+Verify message is legible, well formatted, and free of truncation or encoding errors","-","SMS is clearly displayed on all tested devices","Medium","UI/UX"
+"TC-SA-010","Verify User Notification Settings for SMS Alerts","Check that users can opt-in or opt-out of SMS alerts via settings interface","SMS Alerts","User account exists with notification settings access","Navigate to user notification preferences
+Toggle SMS alert options on/off
+Confirm changes are saved and respected by the system
+Verify SMS is only sent if alert is enabled","User Account ID: 1001","Notification preferences updated and SMS sent/respected accordingly","Medium","UI/UX"
