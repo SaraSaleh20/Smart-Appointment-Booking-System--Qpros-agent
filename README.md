@@ -8,7 +8,7 @@ This repository contains a complete QA documentation project for the **Smart App
 ### 📄 Included Documents
 1. **SRS (Software Requirements Specification)** – Defines functional and non-functional requirements.  
 2. **Test Plan** – Describes objectives, scope, approach, and schedule of testing.  
-3. **Test Cases** – Comprehensive list covering positive, negative, and edge scenarios.  
+3. **Test Cases** – Comprehensive list covering positive, negative, UI and Security scenarios.  
 4. **Review Report** – AI-based review of test cases with suggested improvements.
 
 ---
